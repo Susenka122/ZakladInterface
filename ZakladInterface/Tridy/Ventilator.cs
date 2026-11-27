@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ZakladInterface.Tridy
 {
-    public class Ventilator
+    public class Ventilator : IOvladani
     {
         public bool JeZapnuto { get; set; }
 
