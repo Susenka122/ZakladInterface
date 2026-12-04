@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:ZakladInterface"
         mc:Ignorable="d"
         Title="Ovládání zařízení"
-        Height="360"
+        Height="400"
         Width="520">
 
     <Grid Margin="20">
@@ -41,6 +41,7 @@
 
                 <ComboBoxItem Content="Lampa"/>
                 <ComboBoxItem Content="Ventilátor"/>
+                <ComboBoxItem Content="Projektor"/>
 
             </ComboBox>
 
