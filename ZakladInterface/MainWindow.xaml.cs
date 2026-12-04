@@ -18,33 +18,44 @@ namespace ZakladInterface
     public partial class MainWindow : Window
     {
         // Vytvoření dvou samostatných zařízení
-        Lampa lampa = new Lampa();
-        Ventilator ventilator = new Ventilator();
-        Projektor projektor = new Projektor();
+
+        List<IOvladani> zarizeni;
 
         public MainWindow()
         {
             InitializeComponent();
 
             AktualizujStav();
+
+            zarizeni =
+                [
+                new Lampa(),
+                new Ventilator(),
+                new Projektor()
+                ];
+
+            foreach (var zar in zarizeni)
+            {
+                cmbZarizeni.Items.Add(zarizeni);
+            }
+
         }
 
         // Zapnutí vybraného zařízení
         private void BtnZapnout_Click(
             object sender, RoutedEventArgs e)
         {
-            if (cmbZarizeni.SelectedIndex == 0)
+
+            int index = cmbZarizeni.SelectedIndex;
+
+            if (index < 0 || index >= zarizeni.Count)
             {
-                lampa.Zapni();
+                MessageBox.Show("Vyberte zařízení.");
+                return;
             }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                ventilator.Zapni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 2)
-            {
-                projektor.Zapni();
-            }
+    
+            IOvladani vybraneZarizeni = zarizeni[index];
+            zarizeni[index].Zapni();
 
             AktualizujStav();
         }
@@ -53,18 +64,17 @@ namespace ZakladInterface
         private void BtnVypnout_Click(
             object sender, RoutedEventArgs e)
         {
-            if (cmbZarizeni.SelectedIndex == 0)
+
+            int index = cmbZarizeni.SelectedIndex;
+
+            if (index < 0 || index >= zarizeni.Count)
             {
-                lampa.Vypni();
+                MessageBox.Show("Vyberte zařízení.");
+                return;
             }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                ventilator.Vypni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 2)
-            {
-                projektor.Vypni();
-            }
+
+            IOvladani vybraneZarizeni = zarizeni[index];
+            zarizeni[index].Vypni();
 
             AktualizujStav();
         }
@@ -83,46 +93,60 @@ namespace ZakladInterface
         // Zobrazení aktuálního stavu
         private void AktualizujStav()
         {
-            if (cmbZarizeni.SelectedIndex == 0)
+
+            int index = cmbZarizeni.SelectedIndex;
+
+            if (index < 0 || index >= zarizeni.Count)
             {
-                if (lampa.JeZapnuto)
+                txtStav.Text = "Vyberte zařízení.";
+                return;
+            }
+
+            if(index == 0)
+            {
+                if (zarizeni[index].JeZapnuto)
                     txtStav.Text = "Lampa je zapnutá.";
                 else
                     txtStav.Text = "Lampa je vypnutá.";
             }
-            else if (cmbZarizeni.SelectedIndex == 1)
+
+            if (index == 1)
             {
-                if (ventilator.JeZapnuto)
+                if (zarizeni[index].JeZapnuto)
                     txtStav.Text = "Ventilátor je zapnutý.";
                 else
                     txtStav.Text = "Ventilátor je vypnutý.";
             }
-            else if (cmbZarizeni.SelectedIndex == 2)
+
+            if (index == 2)
             {
-                if (projektor.JeZapnuto)
+                if (zarizeni[index].JeZapnuto)
                     txtStav.Text = "Projektor je zapnutý.";
                 else
                     txtStav.Text = "Projektor je vypnutý.";
             }
 
+
             string stavLampy;
             string stavVentilatoru;
             string stavProjektoru;
 
-            if (lampa.JeZapnuto)
-                stavLampy = "Zapnuto";
-            else
-                stavLampy = "Vypnuto";
 
-            if (ventilator.JeZapnuto)
-                stavVentilatoru = "Zapnuto";
-            else
-                stavVentilatoru = "Vypnuto";
+            if (zarizeni[index] is Lampa lampa1)
+            {
+                stavLampy = lampa1.JeZapnuto ? "Zapnuto" : "Vypnuto";
+            }
 
-            if (projektor.JeZapnuto)
-                stavProjektoru = "Zapnuto";
-            else
-                stavProjektoru = "Vypnuto";
+            if (zarizeni[index] is Ventilator ventilator1)
+            {
+                stavVentilatoru = ventilator1.JeZapnuto ? "Zapnuto" : "Vypnuto";
+            }
+
+            if (zarizeni[index] is Projektor projektor1)
+            {
+                stavProjektoru = projektor1.JeZapnuto ? "Zapnuto" : "Vypnuto";
+            }
+
 
             txtPrehled.Text =
                 $"Lampa: {stavLampy}\n" +
